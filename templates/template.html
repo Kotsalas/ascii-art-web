@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Generator</title>
+</head>
+<body>
+
+<h1>ASCII Art Generator</h1>
+
+<form action="/ascii-art" method="POST">
+    <input type="text" name="text" placeholder="Enter text" required>
+
+    <select name="banner" required>
+        <option value="standard">Standard</option>
+        <option value="shadow">Shadow</option>
+        <option value="thinkertoy">Thinkertoy</option>
+    </select>
+
+    <button type="submit">Generate</button>
+</form>
+
+{{if .Result}}
+<pre>{{.Result}}</pre>
+{{end}}
+
+</body>
+</html>
