@@ -1,6 +1,7 @@
 package main
 
 import (
+	"ascii-art-web/cmd"
 	"html/template"
 	"log"
 	"net/http"
@@ -9,6 +10,8 @@ import (
 type PageData struct {
 	Result string
 }
+
+var tempResult string
 
 func main() {
 	// Parse templates
@@ -19,33 +22,34 @@ func main() {
 
 	// GET /
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodGet {
-			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		if r.URL.Path != "/" {
+			http.Error(w, "404 Not Found", http.StatusNotFound)
 			return
 		}
-		tmpl.Execute(w, nil)
+		// We pass the global result to the template
+		data := PageData{Result: tempResult}
+		tmpl.Execute(w, data)
+
+		// Clear it after showing so it doesn't stay there forever
+		tempResult = ""
 	})
 
 	// POST /ascii-art
 	http.HandleFunc("/ascii-art", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}
 
 		text := r.FormValue("text")
 		banner := r.FormValue("banner")
 
-		if text == "" || banner == "" {
-			http.Error(w, "Bad Request", http.StatusBadRequest)
-			return
-		}
+		// 1. Generate the art
+		tempResult = GenerateAsciiArt(text, banner)
 
-		// Generate ASCII art (replace this with your ascii-art function)
-		result := GenerateAsciiArt(text, banner)
-
-		data := PageData{Result: result}
-		tmpl.Execute(w, data)
+		// 2. REDIRECT back to home (GET /)
+		// This changes the browser URL back to localhost:8080/
+		http.Redirect(w, r, "/", http.StatusSeeOther)
 	})
 
 	log.Println("Server running at http://localhost:8080")
@@ -54,5 +58,6 @@ func main() {
 
 // Dummy ASCII art generator function
 func GenerateAsciiArt(text, banner string) string {
-	return "ASCII art for " + text + " with banner " + banner
+	return cmd.GenerateResult(text, banner, "")
+	// return "ASCII art for " + text + " with banner " + banner
 }
