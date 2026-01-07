@@ -9,9 +9,13 @@ import (
 
 type PageData struct {
 	Result string
+	Color  string
+	Text   string
 }
 
 var tempResult string
+var tempColor string
+var tempText string
 
 func main() {
 	// Parse templates
@@ -20,6 +24,9 @@ func main() {
 		log.Fatal("Error loading template:", err)
 	}
 
+	fileServer := http.FileServer(http.Dir("./static"))
+	http.Handle("/static/", http.StripPrefix("/static/", fileServer))
+
 	// GET /
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
@@ -27,7 +34,14 @@ func main() {
 			return
 		}
 		// We pass the global result to the template
-		data := PageData{Result: tempResult}
+		data := PageData{
+			Result: tempResult,
+			Color:  tempColor,
+			Text:   tempText,
+		}
+		if tempColor != "" {
+			data.Color = tempColor
+		}
 		tmpl.Execute(w, data)
 
 		// Clear it after showing so it doesn't stay there forever
@@ -43,9 +57,12 @@ func main() {
 
 		text := r.FormValue("text")
 		banner := r.FormValue("banner")
+		color := r.FormValue("color")
 
 		// 1. Generate the art
 		tempResult = GenerateAsciiArt(text, banner)
+		tempColor = color
+		tempText = text
 
 		// 2. REDIRECT back to home (GET /)
 		// This changes the browser URL back to localhost:8080/
@@ -58,6 +75,5 @@ func main() {
 
 // Dummy ASCII art generator function
 func GenerateAsciiArt(text, banner string) string {
-	return cmd.GenerateResult(text, banner, "")
-	// return "ASCII art for " + text + " with banner " + banner
+	return cmd.GenerateResult(text, banner)
 }

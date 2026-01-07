@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/styles.css">
     <title>ASCII Art Generator</title>
 </head>
 <body>
@@ -9,7 +10,7 @@
 <h1>ASCII Art Generator</h1>
 
 <form action="/ascii-art" method="POST">
-    <textarea type="text" name="text" placeholder="Enter text" required></textarea>
+    <textarea name="text" placeholder="Enter text" required>{{.Text}}</textarea>
 
     <select name="banner" required>
         <option value="standard">Standard</option>
@@ -17,11 +18,16 @@
         <option value="thinkertoy">Thinkertoy</option>
     </select>
 
+    <label for="user-color">Choose a color:</label>
+    <input type="color" id="user-color" name="color" value="#000000">
+
     <button type="submit">Generate</button>
 </form>
 
 {{if .Result}}
-<pre>{{.Result}}</pre>
+    <div class="result-container">
+        <b><pre style="color: {{.Color}};">{{.Result}}</pre></b>
+    </div>
 {{end}}
 
 </body>
