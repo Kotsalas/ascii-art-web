@@ -1,34 +1,58 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/static/styles.css">
     <title>ASCII Art Generator</title>
 </head>
+
 <body>
 
-<h1>ASCII Art Generator</h1>
+    <h1>ASCII Art Generator</h1>
 
-<form action="/ascii-art" method="POST">
-    <textarea name="text" placeholder="Enter text" required>{{.Text}}</textarea>
+    <form action="/ascii-art" method="POST">
+        <textarea name="text" placeholder="Enter text" required>{{.Text}}</textarea>
 
-    <select name="banner" required>
-        <option value="standard">Standard</option>
-        <option value="shadow">Shadow</option>
-        <option value="thinkertoy">Thinkertoy</option>
-    </select>
+        <select name="banner" required>
+            <option value="standard" {{if eq .Banner "standard" }}selected{{end}}>Standard</option>
+            <option value="shadow" {{if eq .Banner "shadow" }}selected{{end}}>Shadow</option>
+            <option value="thinkertoy" {{if eq .Banner "thinkertoy" }}selected{{end}}>Thinkertoy</option>
+        </select>
 
-    <label for="user-color">Choose a color:</label>
-    <input type="color" id="user-color" name="color" value="#000000">
 
-    <button type="submit">Generate</button>
-</form>
+        <label for="user-color">Choose a color:</label>
+        <input type="color" id="user-color" name="color" value="{{if .Color}}{{.Color}}{{else}}#000000{{end}}">
 
-{{if .Result}}
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {{if .Result}}
     <div class="result-container">
-        <b><pre style="color: {{.Color}};">{{.Result}}</pre></b>
+        <b>
+            <pre style="color: {{.Color}};">{{.Result}}</pre>
+        </b>
     </div>
-{{end}}
+    {{end}}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+            const textarea = document.querySelector('textarea[name="text"]');
+
+            // Convert \n back to actual newlines for display
+            if (textarea.value) {
+                textarea.value = textarea.value.replace(/\\n/g, '\n');
+            }
+
+            form.addEventListener('submit', function (e) {
+                // Convert newlines to \n for server processing
+                textarea.value = textarea.value.replace(/\n/g, '\\n');
+            });
+        });
+    </script>
 
 </body>
+
 </html>
