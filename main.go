@@ -11,11 +11,13 @@ type PageData struct {
 	Result string
 	Color  string
 	Text   string
+	Banner string
 }
 
 var tempResult string
 var tempColor string
 var tempText string
+var tempBanner string
 
 func main() {
 	// Parse templates
@@ -38,11 +40,16 @@ func main() {
 			Result: tempResult,
 			Color:  tempColor,
 			Text:   tempText,
+			Banner: tempBanner,
 		}
 		if tempColor != "" {
 			data.Color = tempColor
 		}
-		tmpl.Execute(w, data)
+		err := tmpl.Execute(w, data)
+		if err != nil {
+   			http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+   			return
+}
 
 		// Clear it after showing so it doesn't stay there forever
 		tempResult = ""
@@ -63,6 +70,7 @@ func main() {
 		tempResult = GenerateAsciiArt(text, banner)
 		tempColor = color
 		tempText = text
+		tempBanner = banner
 
 		// 2. REDIRECT back to home (GET /)
 		// This changes the browser URL back to localhost:8080/
