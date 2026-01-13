@@ -13,7 +13,9 @@ The application implements a POST-redirect-GET pattern with server-side renderin
 
 ## Authors
 
-Your Name
+- Christoforos Kotsalas
+- Diogenis Staikos
+- Lefteris Papanthymou
 
 ## Usage
 
