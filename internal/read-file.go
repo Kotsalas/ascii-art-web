@@ -1,4 +1,4 @@
-package cmd
+package internal
 
 import (
 	"bufio"
@@ -6,10 +6,10 @@ import (
 	"os"
 )
 
-func ReadFile(inputFile string) []string {
+func ReadFile(inputFile string) ([]string, error) {
 	file, err := os.Open(inputFile)
 	if err != nil {
-		panic(err)
+		return nil, fmt.Errorf("failed to open file: %w", err)
 	}
 	defer file.Close()
 
@@ -20,9 +20,8 @@ func ReadFile(inputFile string) []string {
 	}
 
 	if scanner.Err() != nil {
-		fmt.Println("Error loading font:", scanner.Err())
-		os.Exit(1)
+		return nil, fmt.Errorf("error reading file: %w", scanner.Err())
 	}
 
-	return lines
+	return lines, nil
 }

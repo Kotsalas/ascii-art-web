@@ -1,4 +1,4 @@
-package cmd
+package internal
 
 import (
 	"os"
@@ -7,13 +7,17 @@ import (
 
 func TestReadFileStandard(t *testing.T) {
 	filePath := "../assets/standard.txt"
-	
+
 	// Check if file exists first
 	if _, err := os.Stat(filePath); os.IsNotExist(err) {
 		t.Skip("Standard font file not found, skipping test")
 	}
 
-	lines := ReadFile(filePath)
+	lines, err := ReadFile(filePath)
+
+	if err != nil {
+		t.Errorf("Unexpected error: %v", err)
+	}
 
 	if len(lines) == 0 {
 		t.Error("Expected non-empty lines from standard font file")
@@ -28,12 +32,16 @@ func TestReadFileStandard(t *testing.T) {
 
 func TestReadFileShadow(t *testing.T) {
 	filePath := "../assets/shadow.txt"
-	
+
 	if _, err := os.Stat(filePath); os.IsNotExist(err) {
 		t.Skip("Shadow font file not found, skipping test")
 	}
 
-	lines := ReadFile(filePath)
+	lines, err := ReadFile(filePath)
+
+	if err != nil {
+		t.Errorf("Unexpected error: %v", err)
+	}
 
 	if len(lines) == 0 {
 		t.Error("Expected non-empty lines from shadow font file")
@@ -47,12 +55,16 @@ func TestReadFileShadow(t *testing.T) {
 
 func TestReadFileThinkertoy(t *testing.T) {
 	filePath := "../assets/thinkertoy.txt"
-	
+
 	if _, err := os.Stat(filePath); os.IsNotExist(err) {
 		t.Skip("Thinkertoy font file not found, skipping test")
 	}
 
-	lines := ReadFile(filePath)
+	lines, err := ReadFile(filePath)
+
+	if err != nil {
+		t.Errorf("Unexpected error: %v", err)
+	}
 
 	if len(lines) == 0 {
 		t.Error("Expected non-empty lines from thinkertoy font file")
@@ -65,11 +77,9 @@ func TestReadFileThinkertoy(t *testing.T) {
 }
 
 func TestReadFileNonExistent(t *testing.T) {
-	defer func() {
-		if r := recover(); r == nil {
-			t.Error("Expected panic for non-existent file")
-		}
-	}()
+	_, err := ReadFile("non-existent-file.txt")
 
-	ReadFile("non-existent-file.txt")
+	if err == nil {
+		t.Error("Expected error for non-existent file")
+	}
 }
