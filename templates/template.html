@@ -28,6 +28,18 @@
         <button type="submit">Generate</button>
     </form>
 
+    {{if .Error}}
+    <div class="error-container">
+        <strong>Error:</strong> {{.Error}}
+    </div>
+    {{end}}
+
+    {{if .Warning}}
+    <div class="warning-container">
+        {{.Warning}}
+    </div>
+    {{end}}
+
     {{if .Result}}
     <div class="result-container">
         <b>

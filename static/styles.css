@@ -18,3 +18,21 @@ select, input[type="color"], button {
     background-color: #f9f9f9;
     white-space: pre-wrap;
 }
+
+.error-container {
+    border: 2px solid #dc3545;
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.warning-container {
+    border: 2px solid #ffc107;
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
