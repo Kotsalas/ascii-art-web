@@ -11,12 +11,12 @@ func ReadFile(inputFile string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to open file: %w", err)
 	}
-	defer file.Close()
+	defer file.Close() // Ensure file handle is released even if error occurs below
 
 	var lines []string
-	scanner := bufio.NewScanner(file)
+	scanner := bufio.NewScanner(file) // bufio.Scanner handles line-by-line reading efficiently
 	for scanner.Scan() {
-		lines = append(lines, scanner.Text())
+		lines = append(lines, scanner.Text()) // Text() returns line content without the newline
 	}
 
 	if scanner.Err() != nil {
