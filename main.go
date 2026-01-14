@@ -2,7 +2,6 @@ package main
 
 import (
 	"ascii-art-web/internal"
-	"encoding/base64"
 	"html/template"
 	"log"
 	"net/http"
@@ -61,17 +60,12 @@ func main() {
 			Banner: query.Get("banner"),
 		}
 
-		// Decode base64-encoded result
-		if resultB64 := query.Get("result"); resultB64 != "" {
-			if decoded, err := base64.StdEncoding.DecodeString(resultB64); err == nil {
-				data.Result = string(decoded)
-			}
-		}
-
-		// Decode base64-encoded warning
-		if warningB64 := query.Get("warning"); warningB64 != "" {
-			if decoded, err := base64.StdEncoding.DecodeString(warningB64); err == nil {
-				data.Warning = string(decoded)
+		// Regenerate ASCII art if text and banner are provided (from redirect or bookmark)
+		if data.Text != "" && data.Banner != "" {
+			result, warning, err := internal.GenerateResult(data.Text, data.Banner)
+			if err == nil {
+				data.Result = result
+				data.Warning = warning
 			}
 		}
 
@@ -134,7 +128,7 @@ func main() {
 			return
 		}
 
-		// Check if banner file exists before generating
+		// Check if banner file exists before redirecting
 		bannerFile := "./assets/" + banner + ".txt"
 		if _, err := os.Stat(bannerFile); os.IsNotExist(err) {
 			data.Error = "Banner file not found"
@@ -142,25 +136,12 @@ func main() {
 			return
 		}
 
-		// Generate the art
-		result, warning, err := internal.GenerateResult(text, banner)
-		if err != nil {
-			data.Error = "Failed to generate ASCII art: " + err.Error()
-			renderError(w, http.StatusInternalServerError, data)
-			return
-		}
-
-		// Build redirect URL with query parameters
+		// Redirect with validated inputs (art is generated on GET)
 		params := url.Values{}
-		params.Set("result", base64.StdEncoding.EncodeToString([]byte(result)))
-		params.Set("color", color)
 		params.Set("text", text)
 		params.Set("banner", banner)
-		if warning != "" {
-			params.Set("warning", base64.StdEncoding.EncodeToString([]byte(warning)))
-		}
+		params.Set("color", color)
 
-		// Redirect back to home with query params
 		http.Redirect(w, r, "/?"+params.Encode(), http.StatusSeeOther)
 	})
 
