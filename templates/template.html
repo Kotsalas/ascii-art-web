@@ -11,22 +11,24 @@
 
     <h1>ASCII Art Generator</h1>
 
-    <form action="/ascii-art" method="POST">
-        <textarea name="text" placeholder="Enter text" required>{{.Text}}</textarea>
+    <div class="form-container">
+        <form action="/ascii-art" method="POST">
+            <textarea name="text" placeholder="Enter text" required>{{.Text}}</textarea>
 
-        <select name="banner" required>
-            <option value="standard" {{if eq .Banner "standard" }}selected{{end}}>Standard</option>
-            <option value="shadow" {{if eq .Banner "shadow" }}selected{{end}}>Shadow</option>
-            <option value="thinkertoy" {{if eq .Banner "thinkertoy" }}selected{{end}}>Thinkertoy</option>
-        </select>
+            <div class="controls">
+                <select name="banner" required>
+                    <option value="standard" {{if eq .Banner "standard" }}selected{{end}}>Standard</option>
+                    <option value="shadow" {{if eq .Banner "shadow" }}selected{{end}}>Shadow</option>
+                    <option value="thinkertoy" {{if eq .Banner "thinkertoy" }}selected{{end}}>Thinkertoy</option>
+                </select>
 
+                <label for="user-color">Choose a color:</label>
+                <input type="color" id="user-color" name="color" value="{{if .Color}}{{.Color}}{{else}}#00ff00{{end}}">
 
-        <label for="user-color">Choose a color:</label>
-        <input type="color" id="user-color" name="color" value="{{if .Color}}{{.Color}}{{else}}#000000{{end}}">
-
-
-        <button type="submit">Generate</button>
-    </form>
+                <button type="submit">Generate</button>
+            </div>
+        </form>
+    </div>
 
     {{if .Error}}
     <div class="error-container">
