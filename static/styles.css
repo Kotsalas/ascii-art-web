@@ -22,6 +22,7 @@ body {
 h1 {
     color: var(--text-primary);
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .form-container {
@@ -56,23 +57,100 @@ textarea:focus {
     border-color: var(--accent);
 }
 
-select {
-    background-color: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 8px 16px;
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 200px;
+}
+
+.custom-select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--border-color);
     border-radius: 4px;
-    font-size: 14px;
+    background: var(--bg-secondary);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.custom-select:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+
+}
+
+.custom-select.open {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.custom-select__trigger {
+    display: flex;
+    justify-content:space-between ;
+    padding: 10px;
     cursor: pointer;
-    margin-right: 10px;
+    color: var(--text-primary);
 }
 
-select:hover {
-    background-color: var(--accent-hover);
+.arrow {
+    margin-top: 8px;
+    width: 0; 
+    height: 0; 
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--text-primary);
+    transition: transform 0.3s ease;
 }
 
-select:focus {
-    outline: none;
+.custom-select.open .arrow {
+    transform: rotate(180deg);
+}
+
+.custom-options {
+    position: absolute;
+    display: block;
+    top: 100%;
+    left: -2px;
+    right: -2px;
+    border: 2px solid var(--accent);
+    border-radius: 0px 0px 4px 4px;
+    background: #000;
+    transition: all 0.3s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.custom-select.open .custom-options {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.custom-option {
+    padding: 10px;
+    display: block;
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.custom-option:hover {
+    background-color: var(--accent);
+    color: #000; /* Invert colors on hover */
+}
+
+.custom-option.selected {
+    background-color: #333; /* Darker grey to show it's active */
+    color: #fff;
+    border-left: 3px solid var(--accent); /* Green bar to indicate selection */
+}
+
+#picker {
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 5px;
+    cursor: pointer;
 }
 
 input[type="color"] {
@@ -110,6 +188,7 @@ label {
 .controls {
     display: flex;
     align-items: center;
+    justify-content: space-around;
     flex-wrap: wrap;
     gap: 10px;
 }
