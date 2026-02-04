@@ -1,4 +1,4 @@
-# Lesson 06: Base64 Encoding for URLs
+# Implementation 06: Base64 Encoding for URLs
 
 ## The Problem with URLs
 

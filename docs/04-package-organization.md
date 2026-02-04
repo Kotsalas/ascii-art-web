@@ -1,4 +1,4 @@
-# Lesson 04: Package Organization in Go
+# Implementation 04: Package Organization in Go
 
 ## Go Package Basics
 

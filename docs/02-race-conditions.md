@@ -1,4 +1,4 @@
-# Lesson 02: Race Conditions and Global Variables
+# Implementation 02: Race Conditions and Global Variables
 
 ## The Problem
 

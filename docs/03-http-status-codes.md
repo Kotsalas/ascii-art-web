@@ -1,4 +1,4 @@
-# Lesson 03: HTTP Status Codes
+# Implementation 03: HTTP Status Codes
 
 ## What Are Status Codes?
 

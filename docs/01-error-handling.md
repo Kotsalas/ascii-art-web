@@ -1,4 +1,4 @@
-# Lesson 01: Error Handling in Go
+# Implementation 01: Error Handling in Go
 
 ## The Problem
 

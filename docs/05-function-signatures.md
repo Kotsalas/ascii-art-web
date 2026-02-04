@@ -1,4 +1,4 @@
-# Lesson 05: Function Signatures and Multi-Value Returns
+# Implementation 05: Function Signatures and Multi-Value Returns
 
 ## Go's Multi-Value Returns
 
