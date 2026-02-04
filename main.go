@@ -66,6 +66,10 @@ func main() {
 			if err == nil {
 				data.Result = result
 				data.Warning = warning
+			} else {
+				data.Error = "500 Internal Server Error"
+				renderError(w, http.StatusInternalServerError, data)
+				return
 			}
 		}
 
