@@ -245,12 +245,3 @@ main.go → imports → internal/
 internal/ → imports → standard library only
 ```
 
----
-
-## Exercise
-
-1. Try importing `ascii-art-web/internal` from another Go project outside this directory. What error do you get?
-
-2. In `internal/filter.go`, change `FilteredChar` to `filteredChar` (lowercase). What breaks?
-
-3. Create a new file `internal/helper.go` with an unexported function. Can you call it from `main.go`?

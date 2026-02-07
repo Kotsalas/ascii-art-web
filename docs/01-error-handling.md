@@ -368,14 +368,3 @@ Panic is appropriate for:
    }
    ```
 
----
-
-## Exercise
-
-Look at `internal/generate-result.go`. Trace how errors flow:
-
-1. Where does `ReadFile` get called?
-2. What happens if it returns an error?
-3. How does `main.go` ultimately handle that error?
-
-Try adding a test case that requests a non-existent banner and verify you get a proper error message instead of a crash.

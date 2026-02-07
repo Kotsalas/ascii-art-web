@@ -268,12 +268,3 @@ func TestInvalidBanner(t *testing.T) {
 | 502 | Bad Gateway | Upstream server failed |
 | 503 | Service Unavailable | Server overloaded |
 
----
-
-## Exercise
-
-1. What status code should you return if a user tries to DELETE when only GET/POST are supported?
-
-2. A user submits a banner name "Standard" (capital S) but valid banners are lowercase. Is this 400 or 404?
-
-3. Add a test case for each validation error in `cmd/main_test.go`.

@@ -257,13 +257,3 @@ func TestGenerateResultFilteredChars(t *testing.T) {
     }
 }
 ```
-
----
-
-## Exercise
-
-1. What happens if you call `result := GenerateResult(text, banner)` with the new signature?
-
-2. Modify `Filter()` to also return an error if the input is invalid UTF-8. What changes are needed?
-
-3. Create a `GenerateResultResponse` struct and refactor to use it instead of three return values. Which is cleaner?

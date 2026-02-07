@@ -259,16 +259,3 @@ func TestQueryParamDecode(t *testing.T) {
     }
 }
 ```
-
----
-
-## Exercise
-
-1. Encode the string "Hello\nWorld" in Base64 by hand (use the Base64 table).
-
-2. What happens if someone tampers with the Base64 in the URL? Try accessing:
-   ```
-   http://localhost:8080/?result=INVALID!!!
-   ```
-
-3. Calculate the maximum ASCII art size we can support given a 4096-byte URL limit (accounting for other parameters).

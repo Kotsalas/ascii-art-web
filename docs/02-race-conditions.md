@@ -205,12 +205,3 @@ go run -race main.go
 
 The race detector instruments your code to detect concurrent access.
 
----
-
-## Exercise
-
-1. Draw a timeline showing what happens when 3 users submit forms simultaneously with the OLD global variable approach.
-
-2. Draw the same timeline with the NEW query parameter approach.
-
-3. What would happen if we stored data in cookies instead? Would there be race conditions?
